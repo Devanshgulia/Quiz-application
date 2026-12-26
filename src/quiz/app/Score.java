@@ -42,7 +42,7 @@ public class Score extends JFrame {
         leaderboardButton.setForeground(Color.WHITE);
         leaderboardButton.setOpaque(true);
         leaderboardButton.setBorderPainted(false);
-        leaderboardButton.addActionListener(_ -> {
+        leaderboardButton.addActionListener(e -> {
             new LeaderboardGUI(name).setVisible(true);
         });
         add(leaderboardButton);

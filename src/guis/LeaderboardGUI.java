@@ -65,7 +65,7 @@ public class LeaderboardGUI extends JFrame {
         JButton refreshButton = new JButton("Refresh");
         refreshButton.setBackground(CommonConstants.PRIMARY_COLOR);
         refreshButton.setForeground(CommonConstants.TEXT_COLOR);
-        refreshButton.addActionListener(_ -> loadLeaderboard());
+        refreshButton.addActionListener(e -> loadLeaderboard());
         refreshButton.setOpaque(true);
         refreshButton.setBorderPainted(false);
         buttonPanel.add(refreshButton);

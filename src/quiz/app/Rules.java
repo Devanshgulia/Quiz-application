@@ -80,13 +80,7 @@ public class Rules extends JFrame implements ActionListener {
         if (e.getSource()==start)
         {
             setVisible(false);
-            if (subject.equals("Java")) {
-                new Quiz(name, subject);
-            } else if (subject.equals("Physics")) {
-                new PhysicsQuiz(name, subject);
-            } else if (subject.equals("Maths")) {
-                new Mathsquiz(name, subject);
-            }
+            new Quiz(name, subject);
         }
         else {
             setVisible(false);

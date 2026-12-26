@@ -13,10 +13,13 @@ public class Quiz extends JFrame implements ActionListener {
     ButtonGroup groupoptions;
     JButton next, submit, lifeline;
 
-    public static int timer = 15;
-    public static int ans_given = 0;
-    public static int count = 0;
-    public static int score = 0;
+    // Not static: every new quiz must start at question 1 with a score of 0
+    int timer = 15;
+    int count = 0;
+    int score = 0;
+
+    // Calls tick() once a second without blocking the window
+    Timer countdown = new Timer(1000, e -> tick());
 
     String name;
     String subject;
@@ -25,6 +28,7 @@ public class Quiz extends JFrame implements ActionListener {
         this.name = name;
         this.subject = subject;
         setBounds(50, 0, 1440, 850);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
         getContentPane().setBackground(Color.WHITE);
         //setUndecorated(true);
         setLayout(null);
@@ -113,6 +117,7 @@ public class Quiz extends JFrame implements ActionListener {
         start(count);
 
         setVisible(true);
+        countdown.start();
     }
 
     private void loadQuestionsForSubject() {
@@ -146,7 +151,7 @@ public class Quiz extends JFrame implements ActionListener {
         questions[1][4] = "64 and 32";
         answers[1][1] = "32 and 64";
 
-        questions[2][0] = "Automatic type conversion is possible in which of the possible cases ?";
+        questions[2][0] = "Which of these conversions needs an explicit cast ?";
         questions[2][1] = "Byte to int";
         questions[2][2] = "Int to Long";
         questions[2][3] = "Long to int";
@@ -165,7 +170,7 @@ public class Quiz extends JFrame implements ActionListener {
         questions[4][4] = "None";
 
         questions[5][0] = "When is the object created with new keyword ?";
-        questions[5][1] = "At rum time";
+        questions[5][1] = "At run time";
         questions[5][2] = "At compile time";
         questions[5][3] = "Depends on the code";
         questions[5][4] = "None";
@@ -194,10 +199,10 @@ public class Quiz extends JFrame implements ActionListener {
         questions[9][3] = "13";
         questions[9][4] = "20";
 
-        answers[2][1] = "Int to Long";
+        answers[2][1] = "Long to int";
         answers[3][1] = "The reference of the array";
         answers[4][1] = "Objects";
-        answers[5][1] = "At rum time";
+        answers[5][1] = "At run time";
         answers[6][1] = "A package is a collection of Classes and interfaces";
         answers[7][1] = "An int value";
         answers[8][1] = "java.lang";
@@ -219,7 +224,61 @@ public class Quiz extends JFrame implements ActionListener {
         questions[1][4] = "3 x 10^12 m/s";
         answers[1][1] = "3 x 10^8 m/s";
 
-        // Add more Physics questions here...
+        questions[2][0] = "What is the SI unit of electrical resistance?";
+        questions[2][1] = "Volt";
+        questions[2][2] = "Ampere";
+        questions[2][3] = "Ohm";
+        questions[2][4] = "Tesla";
+        answers[2][1] = "Ohm";
+
+        questions[3][0] = "What is the acceleration due to gravity near the Earth's surface?";
+        questions[3][1] = "6.7 m/s^2";
+        questions[3][2] = "9.8 m/s^2";
+        questions[3][3] = "8.9 m/s^2";
+        questions[3][4] = "11.2 m/s^2";
+        answers[3][1] = "9.8 m/s^2";
+
+        questions[4][0] = "Which of these is a vector quantity?";
+        questions[4][1] = "Speed";
+        questions[4][2] = "Mass";
+        questions[4][3] = "Temperature";
+        questions[4][4] = "Velocity";
+        answers[4][1] = "Velocity";
+
+        questions[5][0] = "What is the kinetic energy of a body of mass m moving at speed v?";
+        questions[5][1] = "mgh";
+        questions[5][2] = "mv";
+        questions[5][3] = "(1/2)mv^2";
+        questions[5][4] = "ma";
+        answers[5][1] = "(1/2)mv^2";
+
+        questions[6][0] = "Which law says every action has an equal and opposite reaction?";
+        questions[6][1] = "Newton's first law";
+        questions[6][2] = "Newton's second law";
+        questions[6][3] = "Newton's third law";
+        questions[6][4] = "Law of gravitation";
+        answers[6][1] = "Newton's third law";
+
+        questions[7][0] = "What is the SI unit of power?";
+        questions[7][1] = "Joule";
+        questions[7][2] = "Watt";
+        questions[7][3] = "Newton";
+        questions[7][4] = "Pascal";
+        answers[7][1] = "Watt";
+
+        questions[8][0] = "Which lens is used to correct short-sightedness (myopia)?";
+        questions[8][1] = "Concave lens";
+        questions[8][2] = "Convex lens";
+        questions[8][3] = "Cylindrical lens";
+        questions[8][4] = "Bifocal lens";
+        answers[8][1] = "Concave lens";
+
+        questions[9][0] = "Sound cannot travel through which of these?";
+        questions[9][1] = "Air";
+        questions[9][2] = "Water";
+        questions[9][3] = "Steel";
+        questions[9][4] = "Vacuum";
+        answers[9][1] = "Vacuum";
     }
 
     private void loadMathsQuestions() {
@@ -237,123 +296,145 @@ public class Quiz extends JFrame implements ActionListener {
         questions[1][4] = "18";
         answers[1][1] = "12";
 
-        // Add more Maths questions here...
+        questions[2][0] = "What is the derivative of x^2?";
+        questions[2][1] = "x";
+        questions[2][2] = "2x";
+        questions[2][3] = "x^2";
+        questions[2][4] = "2";
+        answers[2][1] = "2x";
+
+        questions[3][0] = "What is the sum of the interior angles of a triangle?";
+        questions[3][1] = "90 degrees";
+        questions[3][2] = "270 degrees";
+        questions[3][3] = "180 degrees";
+        questions[3][4] = "360 degrees";
+        answers[3][1] = "180 degrees";
+
+        questions[4][0] = "What is log base 10 of 1000?";
+        questions[4][1] = "10";
+        questions[4][2] = "2";
+        questions[4][3] = "100";
+        questions[4][4] = "3";
+        answers[4][1] = "3";
+
+        questions[5][0] = "What is the value of 5! (5 factorial)?";
+        questions[5][1] = "60";
+        questions[5][2] = "120";
+        questions[5][3] = "24";
+        questions[5][4] = "720";
+        answers[5][1] = "120";
+
+        questions[6][0] = "Which is the smallest prime number?";
+        questions[6][1] = "0";
+        questions[6][2] = "1";
+        questions[6][3] = "2";
+        questions[6][4] = "3";
+        answers[6][1] = "2";
+
+        questions[7][0] = "What is the value of sin(90 degrees)?";
+        questions[7][1] = "1";
+        questions[7][2] = "0";
+        questions[7][3] = "0.5";
+        questions[7][4] = "Undefined";
+        answers[7][1] = "1";
+
+        questions[8][0] = "What is 2 to the power 10?";
+        questions[8][1] = "512";
+        questions[8][2] = "1000";
+        questions[8][3] = "2048";
+        questions[8][4] = "1024";
+        answers[8][1] = "1024";
+
+        questions[9][0] = "If 2x + 6 = 14, what is x?";
+        questions[9][1] = "3";
+        questions[9][2] = "4";
+        questions[9][3] = "5";
+        questions[9][4] = "10";
+        answers[9][1] = "4";
     }
 
     public void actionPerformed(ActionEvent ae) {
         if (ae.getSource() == next) {
-            repaint();
-            opt1.setEnabled(true);
-            opt2.setEnabled(true);
-            opt3.setEnabled(true);
-            opt4.setEnabled(true);
-
-            ans_given = 1;
-            if (groupoptions.getSelection() == null) {
-                useranswers[count][0] = "";
-            } else {
-                useranswers[count][0] = groupoptions.getSelection().getActionCommand();
-            }
-
-            if (count == 8) {
-                next.setEnabled(false);
-                submit.setEnabled(true);
-            }
-
-            count++;
-            start(count);
+            nextQuestion();
         } else if (ae.getSource() == lifeline) {
-            if (count == 2 || count == 4 || count == 6 || count == 8 || count == 9) {
-                opt2.setEnabled(false);
-                opt3.setEnabled(false);
-            } else {
-                opt1.setEnabled(false);
-                opt4.setEnabled(false);
+            // 50-50: switch off two wrong options, never the correct one
+            int removed = 0;
+            for (JRadioButton option : new JRadioButton[]{opt1, opt2, opt3, opt4}) {
+                if (removed < 2 && !option.getText().equals(answers[count][1])) {
+                    option.setEnabled(false);
+                    removed++;
+                }
             }
             lifeline.setEnabled(false);
         } else if (ae.getSource() == submit) {
-            ans_given = 1;
-            if (groupoptions.getSelection() == null) {
-                useranswers[count][0] = "";
-            } else {
-                useranswers[count][0] = groupoptions.getSelection().getActionCommand();
-            }
-
-            for (int i = 0; i < useranswers.length; i++) {
-                if (useranswers[i][0].equals(answers[i][1])) {
-                    score += 10;
-                } else {
-                    score += 0;
-                }
-            }
-            setVisible(false);
-            new Score(name, score);
+            finishQuiz();
         }
     }
 
+    // Runs once a second
+    private void tick() {
+        timer--;
+        if (timer < 0) {
+            if (count == 9) {
+                finishQuiz();
+            } else {
+                nextQuestion();
+            }
+        }
+        repaint();
+    }
+
+    private void saveAnswer() {
+        if (groupoptions.getSelection() == null) {
+            useranswers[count][0] = "";
+        } else {
+            useranswers[count][0] = groupoptions.getSelection().getActionCommand();
+        }
+    }
+
+    private void nextQuestion() {
+        saveAnswer();
+        opt1.setEnabled(true);
+        opt2.setEnabled(true);
+        opt3.setEnabled(true);
+        opt4.setEnabled(true);
+
+        if (count == 8) {
+            next.setEnabled(false);
+            submit.setEnabled(true);
+        }
+
+        count++;
+        timer = 15;
+        countdown.restart(); // give the new question its full 15 seconds
+        start(count);
+        repaint();
+    }
+
+    private void finishQuiz() {
+        countdown.stop();
+        saveAnswer();
+        for (int i = 0; i < useranswers.length; i++) {
+            if (useranswers[i][0].equals(answers[i][1])) {
+                score += 10;
+            }
+        }
+        setVisible(false);
+        new Score(name, score);
+    }
+
+    // Only draws. Waiting here would freeze the whole window.
     public void paint(Graphics g) {
         super.paint(g);
 
-        String time = "Time left - " + timer + " seconds"; // 15
         g.setColor(Color.RED);
         g.setFont(new Font("Tahoma", Font.BOLD, 25));
 
         if (timer > 0) {
-            g.drawString(time, 1100, 500);
+            g.drawString("Time left - " + timer + " seconds", 1100, 500);
         } else {
             g.drawString("Times up!!", 1100, 500);
         }
-
-        timer--; // 14
-
-        try {
-            Thread.sleep(1000);
-            repaint();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        if (ans_given == 1) {
-            ans_given = 0;
-            timer = 15;
-        } else if (timer < 0) {
-            timer = 15;
-            opt1.setEnabled(true);
-            opt2.setEnabled(true);
-            opt3.setEnabled(true);
-            opt4.setEnabled(true);
-
-            if (count == 8) {
-                next.setEnabled(false);
-                submit.setEnabled(true);
-            }
-            if (count == 9) { // submit button
-                if (groupoptions.getSelection() == null) {
-                    useranswers[count][0] = "";
-                } else {
-                    useranswers[count][0] = groupoptions.getSelection().getActionCommand();
-                }
-
-                for (int i = 0; i < useranswers.length; i++) {
-                    if (useranswers[i][0].equals(answers[i][1])) {
-                        score += 10;
-                    } else {
-                        score += 0;
-                    }
-                }
-                setVisible(false);
-                new Score(name, score);
-            } else { // next button
-                if (groupoptions.getSelection() == null) {
-                    useranswers[count][0] = "";
-                } else {
-                    useranswers[count][0] = groupoptions.getSelection().getActionCommand();
-                }
-                count++; // 0 // 1
-                start(count);
-            }
-        }
-
     }
 
     public void start(int count) {

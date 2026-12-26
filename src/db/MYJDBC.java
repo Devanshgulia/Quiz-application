@@ -25,7 +25,7 @@ public class MYJDBC {
     private static void createScoresTable(Connection connection) {
         try {
             // Create users table with proper case and engine
-            String createUsersTable = "CREATE TABLE " + CommonConstants.DB_USERS_TABLE_NAME + " (" +
+            String createUsersTable = "CREATE TABLE IF NOT EXISTS " + CommonConstants.DB_USERS_TABLE_NAME + " (" +
                                     "username VARCHAR(255) NOT NULL PRIMARY KEY, " +
                                     "password VARCHAR(255) NOT NULL, " +
                                     "salt VARCHAR(255) NOT NULL, " +
@@ -33,11 +33,10 @@ public class MYJDBC {
                                     ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
             try (Statement stmt = connection.createStatement()) {
                 stmt.execute(createUsersTable);
-                System.out.println("Users table created successfully");
             }
 
             // Create scores table with foreign key
-            String createScoresTable = "CREATE TABLE scores (" +
+            String createScoresTable = "CREATE TABLE IF NOT EXISTS scores (" +
                                      "id INT AUTO_INCREMENT PRIMARY KEY, " +
                                      "username VARCHAR(255) NOT NULL, " +
                                      "score INT NOT NULL, " +
@@ -46,7 +45,6 @@ public class MYJDBC {
                                      ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
             try (Statement stmt = connection.createStatement()) {
                 stmt.execute(createScoresTable);
-                System.out.println("Scores table created successfully");
             }
         } catch (SQLException e) {
             System.err.println("Error creating/checking tables: " + e.getMessage());
@@ -89,9 +87,6 @@ public class MYJDBC {
                 // Generate salt and hash password
                 String salt = generateSalt();
                 String hashedPassword = hashPassword(password, salt);
-                System.out.println("Generated salt and hashed password for registration");
-                System.out.println("Salt: " + salt);
-                System.out.println("Hashed password: " + hashedPassword);
                 
                 // create insert query
                 String sql = "INSERT INTO " + CommonConstants.DB_USERS_TABLE_NAME + "(username, password, salt)" +
@@ -196,9 +191,6 @@ public class MYJDBC {
 
                     // Hash the provided password with the stored salt
                     String hashedInputPassword = hashPassword(password, salt);
-                    System.out.println("Comparing password hashes:");
-                    System.out.println("Stored hash : " + storedHashedPassword);
-                    System.out.println("Input hash  : " + hashedInputPassword);
 
                     // Compare the hashed passwords
                     boolean matches = storedHashedPassword.equals(hashedInputPassword);
